@@ -1,336 +1,133 @@
-# CoinVision 🪙
+<div align="center">
 
-### Computer Vision Coin Counting & Classification System
+# CoinVision — Coin Counting & Classification
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge\&logo=python)
-![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?style=for-the-badge\&logo=opencv)
-![NumPy](https://img.shields.io/badge/NumPy-Image%20Processing-blue?style=for-the-badge\&logo=numpy)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?style=for-the-badge\&logo=jupyter)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+### Classical computer vision pipeline for detecting, separating, counting, and classifying coins using Otsu thresholding, distance transform, and Watershed segmentation
 
-> Computer Vision system for automatically **detecting, separating, counting, and classifying coins** using classical image-processing techniques including Otsu thresholding, morphological operations, distance transform, and Watershed segmentation.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-22D3EE?style=for-the-badge&logo=python&logoColor=F4F7FF&labelColor=060B16)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-3B82F6?style=for-the-badge&logo=opencv&logoColor=F4F7FF&labelColor=060B16)](https://opencv.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-Image%20Processing-10B981?style=for-the-badge&logo=numpy&logoColor=F4F7FF&labelColor=060B16)](https://numpy.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-8B5CF6?style=for-the-badge&logo=jupyter&logoColor=F4F7FF&labelColor=060B16)](https://jupyter.org/)
 
----
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Tech Stack](#tech-stack)
 
-# 📌 Project Overview
-
-CoinVision is a university **Computer Vision & Digital Image Processing** project focused on automated coin analysis.
-
-The system processes coin images and performs:
-
-* 🪙 Automatic coin detection
-* 🔢 Coin counting
-* 🧩 Touching coin separation
-* 📏 Size-based classification
-* 💰 Total value calculation
-* 📊 Detection performance evaluation
-* 🔬 Failure-case analysis
-
-The project uses a complete classical computer vision pipeline instead of deep learning.
+</div>
 
 ---
 
-# 🔄 Computer Vision Pipeline
+## Overview
 
-```text
-Input Image
-     ↓
-Grayscale Conversion
-     ↓
-CLAHE Enhancement
-     ↓
-Gaussian Blur
-     ↓
-Otsu Thresholding
-     ↓
-Morphological Processing
-     ↓
-Distance Transform
-     ↓
-Watershed Segmentation
-     ↓
-Connected Components
-     ↓
-Coin Detection
-     ↓
-Size Classification
-     ↓
-Count & Value
+**CoinVision** is a university **Computer Vision & Digital Image Processing** project that automatically detects, separates touching coins, counts, and classifies coins using purely classical image-processing techniques—no deep learning required.
+
+---
+
+## Features
+
+- **Automatic Segmentation**: Compares **Otsu Thresholding** vs. **Adaptive Mean Thresholding** with CLAHE contrast enhancement and Gaussian denoising.
+- **Touching Coin Separation**: Uses morphological opening/closing, **Distance Transform**, connected components, and **Watershed Segmentation** to split adjacent coins.
+- **Size-Based Classification & Value**: Estimates coin radius via minimum enclosing circles and categorizes coins into `XS`, `S`, `M`, `L`, and `XL` classes to compute total value.
+- **Quantitative Evaluation**: Measures Count Accuracy, **MAE**, **RMSE**, over-detection rate, under-detection rate, and automatically surfaces failure cases.
+- **Interactive Notebook & CSV Export**: Batch-process images, visualize every pipeline stage, interact via `ipywidgets`, and export evaluation metrics to CSV.
+
+---
+
+## Architecture
+
+### Computer Vision Pipeline
+
+```mermaid
+flowchart LR
+    A["Input Image"] --> B["Grayscale + CLAHE + Gaussian Blur"]
+    B --> C["Otsu / Adaptive Thresholding"]
+    C --> D["Morphological Opening & Closing"]
+    D --> E["Distance Transform"]
+    E --> F["Watershed Segmentation"]
+    F --> G["Connected Components & Enclosing Circle"]
+    G --> H["Size Classification (XS–XL) & Total Value"]
 ```
 
----
+### Classification Classes
 
-# 🧠 Methods Used
+| Class | Category | Basis |
+| :---: | :--- | :--- |
+| `XS` | Extra Small | Minimum enclosing circle radius |
+| `S` | Small | Minimum enclosing circle radius |
+| `M` | Medium | Minimum enclosing circle radius |
+| `L` | Large | Minimum enclosing circle radius |
+| `XL` | Extra Large | Minimum enclosing circle radius |
 
-| Method                   | Purpose                        |
-| ------------------------ | ------------------------------ |
-| Grayscale Conversion     | Simplify image representation  |
-| CLAHE                    | Improve local contrast         |
-| Gaussian Blur            | Reduce image noise             |
-| Otsu Thresholding        | Separate coins from background |
-| Adaptive Thresholding    | Thresholding comparison        |
-| Morphological Opening    | Remove small noise             |
-| Morphological Closing    | Fill gaps and holes            |
-| Distance Transform       | Estimate coin centers          |
-| Watershed                | Separate touching coins        |
-| Connected Components     | Identify individual regions    |
-| Minimum Enclosing Circle | Estimate coin radius           |
-| Radius Classification    | Classify coin sizes            |
+### Directory Structure
 
----
-
-# 🪙 Coin Classification
-
-Detected coins are classified according to their estimated radius.
-
-| Class | Category    |
-| ----- | ----------- |
-| XS    | Extra Small |
-| S     | Small       |
-| M     | Medium      |
-| L     | Large       |
-| XL    | Extra Large |
-
-Each detected class can be assigned a value, allowing the system to calculate the **total value of all detected coins**.
-
----
-
-# 📊 Evaluation Metrics
-
-The predicted coin counts are compared against manually defined ground-truth values.
-
-| Metric               | Purpose                    |
-| -------------------- | -------------------------- |
-| Count Accuracy       | Measures counting accuracy |
-| MAE                  | Mean Absolute Error        |
-| RMSE                 | Root Mean Squared Error    |
-| Over-Detection Rate  | Measures extra detections  |
-| Under-Detection Rate | Measures missed detections |
-
-The system also automatically identifies **failure cases** for further analysis.
-
----
-
-# 📂 Project Structure
-
-```bash
-coin-counting-classification/
-
-├── Coin_Counting_Classification_Final.ipynb
-├── README.md
-├── requirements.txt
+```text
+Coin-Counting-Classification-System/
+├── Coin_Counting_Classification.ipynb  # Complete interactive pipeline notebook
+├── requirements.txt                    # Python dependencies
 ├── .gitignore
-│
-├── images/
-│   └── sample_coin_images/
-│
-└── results/
-    ├── detection_results/
-    └── evaluation_results.csv
+└── README.md
 ```
 
 ---
 
-# 🚀 Quick Start
+## Tech Stack
 
-## 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/yourusername/coin-counting-classification.git
-cd coin-counting-classification
-```
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Language** | Python 3.10+ | Core implementation |
+| **Computer Vision** | OpenCV | Filtering, thresholding, morphology & Watershed |
+| **Numerics & Data** | NumPy + Pandas | Array math & CSV evaluation metrics |
+| **Visualization** | Matplotlib + Pillow | Stage visualization & image handling |
+| **Interactivity** | `ipywidgets` + Jupyter / Colab | Interactive notebook controls |
 
 ---
 
-## 2️⃣ Install Dependencies
+## Getting Started
 
 ```bash
+# Clone repository
+git clone https://github.com/martinwassimx/Coin-Counting-Classification-System.git
+cd Coin-Counting-Classification-System
+
+# Install dependencies
 pip install -r requirements.txt
+
+# Launch notebook
+jupyter notebook Coin_Counting_Classification.ipynb
 ```
 
-Or:
-
-```bash
-pip install opencv-python numpy matplotlib pandas pillow ipywidgets
-```
+You can also upload `Coin_Counting_Classification.ipynb` directly to **Google Colab**.
 
 ---
 
-## 3️⃣ Open Notebook
+## Limitations & Roadmap
 
-Start Jupyter Notebook:
+Because classification currently relies on detected radius, results can be sensitive to camera distance, lighting, shadows, perspective distortion, and overlapping coins. Planned improvements:
 
-```bash
-jupyter notebook
-```
+- [ ] Automatic coin scale calibration & perspective correction
+- [ ] Color and texture feature extraction
+- [ ] Denomination recognition with CNN / YOLO comparison
+- [ ] Web-based detection interface
 
-Then open:
+### Team
 
-```text
-Coin_Counting_Classification_Final.ipynb
-```
-
-The notebook can also be uploaded and executed directly using **Google Colab**.
-
----
-
-# 📸 System Features
-
-* Upload and process coin images
-* Automatic foreground segmentation
-* Otsu vs Adaptive Thresholding comparison
-* Separate touching coins using Watershed
-* Detect individual coin regions
-* Estimate coin radius
-* Classify coins by size
-* Calculate total coin count
-* Calculate total value
-* Visualize intermediate processing stages
-* Batch process multiple images
-* Compare predictions with ground truth
-* Analyze over-detection and under-detection
-* Export experiment results to CSV
-* Interactive `ipywidgets` interface
+| Member | Contribution |
+| :--- | :--- |
+| **Martin** | Preprocessing & Segmentation |
+| **Marwan** | Thresholding & Morphology |
+| **Amr** | Watershed & Detection |
+| **Seif** | Classification, Evaluation & Analysis |
 
 ---
 
-# ⚙️ Tech Stack
+## License
 
-| Technology   | Usage                              |
-| ------------ | ---------------------------------- |
-| Python       | Main Programming Language          |
-| OpenCV       | Computer Vision & Image Processing |
-| NumPy        | Numerical Operations               |
-| Matplotlib   | Visualization                      |
-| Pandas       | Results & Evaluation               |
-| Pillow       | Image Handling                     |
-| ipywidgets   | Interactive Interface              |
-| Google Colab | Notebook Environment               |
+Academic Computer Vision Project. All Rights Reserved © 2026 **Martin Wassim**.
 
 ---
 
-# 🔍 Thresholding Comparison
+<div align="center">
 
-The project evaluates two thresholding approaches:
+**[Portfolio](https://www.martinx.work/) · [GitHub](https://github.com/martinwassimx) · [LinkedIn](https://www.linkedin.com/in/martin-wassim/) · [Systemize EG](https://www.systemize-eg.tech/) · [Email](mailto:martinwassims@gmail.com)**
 
-| Method                     | Description                                        |
-| -------------------------- | -------------------------------------------------- |
-| Otsu Thresholding          | Automatically determines a global threshold        |
-| Adaptive Mean Thresholding | Calculates thresholds based on local image regions |
+<sub>Built & maintained by <b>Martin Wassim</b> · © 2026</sub>
 
-This comparison helps analyze segmentation performance under different image and lighting conditions.
-
----
-
-# 🧩 Touching Coin Detection
-
-One of the main challenges is separating coins that touch each other.
-
-CoinVision solves this using:
-
-```text
-Binary Mask
-     ↓
-Distance Transform
-     ↓
-Foreground Markers
-     ↓
-Connected Components
-     ↓
-Watershed Segmentation
-     ↓
-Separated Coins
-```
-
-This allows connected coin regions to be treated as individual objects.
-
----
-
-# 📈 Results & Analysis
-
-The system evaluates detection performance using:
-
-* Count Accuracy
-* Mean Absolute Error (MAE)
-* Root Mean Squared Error (RMSE)
-* Over-detection analysis
-* Under-detection analysis
-* Per-image error analysis
-* Failure-case visualization
-
-Results can also be exported to **CSV** for further analysis.
-
----
-
-# ⚠️ Limitations
-
-The current classification method mainly depends on detected coin radius.
-
-Performance can therefore be affected by:
-
-* Camera distance
-* Image resolution
-* Lighting conditions
-* Shadows and reflections
-* Perspective distortion
-* Coin overlap
-* Segmentation errors
-* Changes in image scale
-
-Radius ranges may need to be recalibrated when using a different dataset or camera setup.
-
----
-
-# 🔮 Future Improvements
-
-* Automatic coin scale calibration
-* Perspective correction
-* Color-based coin classification
-* Texture-based feature extraction
-* Improved overlapping coin separation
-* Automatic denomination recognition
-* CNN-based coin classification
-* Object detection using YOLO
-* Web-based detection interface
-
----
-
-# 👥 Team
-
-| Member | Contribution                          |
-| ------ | ------------------------------------- |
-| Martin | Preprocessing & Segmentation          |
-| Marwan | Thresholding & Morphology             |
-| Amr    | Watershed & Detection                 |
-| Seif   | Classification, Evaluation & Analysis |
-
----
-
-# 🎯 Applications
-
-* Automated coin counting
-* Coin sorting systems
-* Vending machine vision
-* Currency analysis
-* Educational computer vision systems
-* Industrial object counting
-
----
-
-# 📚 Project Type
-
-**Computer Vision • Digital Image Processing • Classical Image Processing**
-
-> This project uses traditional computer vision algorithms rather than Deep Learning, demonstrating how segmentation, morphology, and Watershed techniques can solve real-world object detection and counting problems.
-
----
-
-# ⭐ Support
-
-If you found this project useful or interesting, consider giving the repository a **⭐ Star**.
-
----
-
-<p align="center">
-  <b>Built with Python 🐍 + OpenCV 👁️</b>
-</p>
+</div>
